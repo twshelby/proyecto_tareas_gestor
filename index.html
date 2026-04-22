@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GestorTask — Tablero Kanban</title>
+  <link rel="icon" type="image/x-icon" href="assets/img/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/responsive.css" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32x32.png" />
+</head>
+<body>
+
+  <!-- ========== HEADER ========== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">
+        <img src="assets/img/logo.png" alt="GestorTask logo" class="logo-img" onerror="this.style.display='none'" />
+        <span class="logo-text">Gestor<em>Task</em></span>
+      </div>
+      <nav class="nav" aria-label="Navegación principal">
+        <a href="#agregar" class="nav-link">Nueva Tarea</a>
+        <a href="#tablero" class="nav-link">Tablero</a>
+        <a href="#contacto" class="nav-link">Contacto</a>
+      </nav>
+      <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ========== HERO STRIP ========== -->
+  <div class="hero-strip">
+    <p class="hero-tagline">Organiza · Prioriza · Completa</p>
+  </div>
+
+  <main>
+
+    <!-- ========== FORMULARIO ========== -->
+    <section id="agregar" class="section-form">
+      <div class="container">
+        <h2 class="section-title">Nueva Tarea</h2>
+
+        <form id="form-tarea" novalidate>
+          <div class="form-grid">
+
+            <div class="form-group full-width">
+              <label for="descripcion">Descripción</label>
+              <textarea id="descripcion" name="descripcion" placeholder="¿Qué necesitas hacer?" required></textarea>
+              <span class="error-msg" id="err-descripcion">Este campo es obligatorio.</span>
+            </div>
+
+            <div class="form-group">
+              <label for="prioridad">Prioridad</label>
+              <select id="prioridad" name="prioridad" required>
+                <option value="">Seleccionar…</option>
+                <option value="alta">🔴 Alta</option>
+                <option value="media">🟡 Media</option>
+                <option value="baja">🟢 Baja</option>
+              </select>
+              <span class="error-msg" id="err-prioridad">Selecciona una prioridad.</span>
+            </div>
+
+            <div class="form-group">
+              <label for="fecha">Fecha límite</label>
+              <input type="date" id="fecha" name="fecha" required />
+              <span class="error-msg" id="err-fecha">Selecciona una fecha.</span>
+            </div>
+
+            <div class="form-group full-width form-actions">
+              <button type="submit" class="btn btn-primary">+ Agregar Tarea</button>
+              <button type="reset" class="btn btn-ghost">Limpiar</button>
+            </div>
+
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ========== TABLERO KANBAN ========== -->
+    <section id="tablero" class="section-board">
+      <div class="container">
+        <h2 class="section-title">Tablero</h2>
+
+        <div class="kanban-board">
+
+          <!-- Pendientes -->
+          <div class="columna" id="pendientes" data-estado="pendiente">
+            <div class="col-header">
+              <span class="col-dot dot-pendiente"></span>
+              <h3>Pendientes</h3>
+              <span class="contador" id="cnt-pendiente">0</span>
+            </div>
+            <div class="tareas-container" id="tc-pendiente"></div>
+          </div>
+
+          <!-- En Progreso -->
+          <div class="columna" id="en-progreso" data-estado="progreso">
+            <div class="col-header">
+              <span class="col-dot dot-progreso"></span>
+              <h3>En Progreso</h3>
+              <span class="contador" id="cnt-progreso">0</span>
+            </div>
+            <div class="tareas-container" id="tc-progreso"></div>
+          </div>
+
+          <!-- Completadas -->
+          <div class="columna" id="completadas" data-estado="completado">
+            <div class="col-header">
+              <span class="col-dot dot-completado"></span>
+              <h3>Completadas</h3>
+              <span class="contador" id="cnt-completado">0</span>
+            </div>
+            <div class="tareas-container" id="tc-completado"></div>
+          </div>
+
+        </div><!-- /kanban-board -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="site-footer" id="contacto">
+    <div class="footer-inner container">
+      <div class="footer-brand">
+        <span class="logo-text">Gestor<em>Task</em></span>
+        <p>Tu gestor de tareas personal.</p>
+      </div>
+      <div class="footer-contact">
+        <h4>Contacto</h4>
+        <p>📧 <a href="mailto:schinchon2023@alu.uct.cl">schinchon2023@alu.uct.cl</a></p>
+        <p>📍 Temuco, Chile</p>
+      </div>
+      <div class="footer-copy">
+        <p>© 2026 GestorTask. Proyecto académico.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/script.js"></script>
+</body>
+</html>

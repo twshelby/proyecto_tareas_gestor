@@ -1,0 +1,141 @@
+/* ============================================================
+   responsive.css — GestorTask Kanban
+   Breakpoints:
+     - Tablet:  max-width 900px
+     - Mobile:  max-width 600px
+     - XSmall:  max-width 380px
+   ============================================================ */
+
+/* ==============================
+   TABLET  (≤ 900px)
+   ============================== */
+@media (max-width: 900px) {
+
+  /* Tablero: 2 columnas en tablet */
+  .kanban-board {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* La tercera columna ocupa el ancho completo */
+  .kanban-board .columna:nth-child(3) {
+    grid-column: 1 / -1;
+  }
+
+  /* Footer: 2 columnas */
+  .footer-inner {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ==============================
+   MOBILE  (≤ 600px)
+   ============================== */
+@media (max-width: 600px) {
+
+  /* Nav: ocultar enlaces, mostrar hamburguesa */
+  .nav {
+    display: none;
+    flex-direction: column;
+    gap: 0;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #ffffff;
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 4px 12px rgba(0,0,0,.08);
+    z-index: 200;
+  }
+
+  .nav.open {
+    display: flex;
+  }
+
+  .nav-link {
+    padding: var(--espacio-sm) var(--espacio-md);
+    border-bottom: 1px solid var(--border);
+    font-size: 1rem;
+    border-right: none;
+  }
+
+  .nav-link:last-child { border-bottom: none; }
+
+  .menu-toggle {
+    display: flex;
+  }
+
+  /* Header */
+  .header-inner {
+    position: relative;
+  }
+
+  /* Formulario: 1 columna */
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-group.full-width {
+    grid-column: 1;
+  }
+
+  /* Tablero: 1 columna */
+  .kanban-board {
+    grid-template-columns: 1fr;
+  }
+
+  .kanban-board .columna:nth-child(3) {
+    grid-column: 1;
+  }
+
+  /* Hero */
+  .hero-strip {
+    padding: var(--espacio-md);
+  }
+
+  /* Footer: 1 columna */
+  .footer-inner {
+    grid-template-columns: 1fr;
+    gap: var(--espacio-md);
+  }
+
+  .footer-brand,
+  .footer-contact,
+  .footer-copy {
+    grid-column: 1;
+  }
+
+  /* Acciones tarjeta */
+  .tarjeta-acciones {
+    flex-direction: column;
+  }
+
+  .btn-eliminar {
+    margin-left: 0;
+  }
+}
+
+/* ==============================
+   XSMALL  (≤ 380px)
+   ============================== */
+@media (max-width: 380px) {
+
+  :root {
+    --espacio-sm: 0.75rem;
+    --espacio-md: 1rem;
+  }
+
+  .logo-text { font-size: 1.2rem; }
+
+  .btn {
+    font-size: .85rem;
+    padding: .6rem 1.2rem;
+  }
+
+  .col-header h3 { font-size: .85rem; }
+
+  .tarjeta { padding: var(--espacio-xs) var(--espacio-sm); }
+}
